@@ -135,12 +135,8 @@
   transition: color 0.3s ease;
 }
 
-.footer-contact p a:hover {
-  color: var(--secondary-color);
-}
-
 .contact-icon {
-  color: var(--secondary-color);
+  color: #fff;
   font-size: 17px;
 }
 
