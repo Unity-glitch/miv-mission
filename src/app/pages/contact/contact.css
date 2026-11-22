@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding: 120px 5%;
+  padding: 100px 5%;
   background:
     linear-gradient(rgba(9, 32, 20, 0.82), rgba(9, 32, 20, 0.82)),
     url('/images/home-img1.jpeg') center/cover no-repeat;
@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 65px;
+  margin: 40px 0 30px;
   color: rgba(255, 255, 255, 0.75);
   font-size: 12px;
 }
@@ -98,9 +98,7 @@
 }
 
 .contact-hero__button:hover {
-  background: #fff;
-  color: var(--primary-color);
-  border-color: #fff;
+  background: var(--hover-color-dark);
 }
 
 .contact-hero__bottom {
@@ -174,7 +172,7 @@
 
 .contact-info__heading > span,
 .contact-info__postal > span {
-  color: #f3951f;
+  color: #fff;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -215,7 +213,7 @@
   justify-content: center;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
-  color: #f3951f;
+  color: #fff;
   font-size: 20px;
 }
 
@@ -237,10 +235,6 @@
   font-weight: 600;
   line-height: 1.7;
   overflow-wrap: anywhere;
-}
-
-.contact-info__item:hover strong {
-  color: #f3951f;
 }
 
 .contact-info__postal {

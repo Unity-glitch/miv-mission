@@ -20,14 +20,14 @@
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 120px 25px 30px;
+  padding: 100px 25px 30px;
 }
 
 .outreaches-hero__breadcrumb {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 65px;
+  margin: 40px 0 30px;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.8);
 }
@@ -107,7 +107,6 @@
   color: var(--primary-color);
   border-color: #fff;
 }
-
 .outreaches-hero__bottom {
   margin-top: 85px;
   padding-top: 20px;
@@ -136,7 +135,7 @@
     margin: 0 auto;
   }
 
-  .outreaches-hero__content h1{
+  .outreaches-hero__content h1 {
     font-size: 28px;
   }
 
@@ -153,7 +152,7 @@
     text-align: center;
     line-height: 1.8;
   }
-  .outreaches-hero__button{
+  .outreaches-hero__button {
     width: 100%;
   }
 }

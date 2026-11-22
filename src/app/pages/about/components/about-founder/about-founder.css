@@ -130,6 +130,13 @@
     gap: 35px;
   }
 
+  .about-founder__image-label h3{
+    font-size: 14px;
+  }
+  .about-founder__image-label span{
+    font-size: 14px;
+  }
+
   .about-founder__image {
     height: 380px;
   }

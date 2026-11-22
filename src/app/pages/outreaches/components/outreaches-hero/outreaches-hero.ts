@@ -6,7 +6,7 @@ import { NotificationReminder } from '../../../../shared/notification-reminder/n
 @Component({
   selector: 'app-outreaches-hero',
   standalone: true,
-  imports: [RouterLink, ScrollReveal, NotificationReminder],
+  imports: [RouterLink, ScrollReveal,],
   templateUrl: './outreaches-hero.html',
   styleUrl: './outreaches-hero.css',
 })

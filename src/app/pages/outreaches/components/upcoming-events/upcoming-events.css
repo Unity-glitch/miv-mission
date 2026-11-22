@@ -95,7 +95,6 @@
 .event-card__content h3 {
   margin: 0 0 20px;
   color: #343639;
-  font-family: 'Montserrat', sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.5;
@@ -179,7 +178,10 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .upcoming-events__header h2{
+    font-size: 28px;
+  }
   .upcoming-events {
     padding: 70px 20px;
   }
