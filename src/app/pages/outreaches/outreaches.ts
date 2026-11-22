@@ -7,7 +7,7 @@ import { NotificationReminder } from '../../shared/notification-reminder/notific
 
 @Component({
   selector: 'app-outreaches',
-  imports: [OutreachesHero, MissionaryOutreach, OutreachActivities, UpcomingEvents, NotificationReminder],
+  imports: [OutreachesHero, MissionaryOutreach, OutreachActivities, UpcomingEvents],
   templateUrl: './outreaches.html',
   styleUrl: './outreaches.css',
 })
