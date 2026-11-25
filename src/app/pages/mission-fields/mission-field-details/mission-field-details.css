@@ -1,0 +1,21 @@
+.mission-donate {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.mission-donate button {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 6px;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.mission-donate button:hover {
+  background: var(--hover-color-dark);
+}

@@ -26,388 +26,165 @@ export interface MissionField {
   }[];
 }
 
+interface MissionRecord {
+  id: string;
+  name: string;
+  group: string;
+  fieldType: 'Local' | 'International';
+  continent: string;
+  country: string;
+  state: string;
+  city: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class MissionFieldDataService {
-  private missionFields: MissionField[] = [
-    {
-      id: 'ikeja',
-      name: 'Ikeja Mission Field,',
-      location: 'Ikeja, Lagos, Nigeria',
-      category: 'Community Mission',
-      image: '/images/home-img3.jpeg',
-      description: 'Reaching communities with the message of Christ and transforming lives.',
-      fieldType: 'Local',
+  private readonly missionRecords: MissionRecord[] = [
+    // MIV Nigeria Missions
+    ...['Mele-Muku Field', 'Olanla Field', 'Kupalo Field', 'Laleye Field'].map((name) => ({
+      id: this.createId(name),
+      name,
+      group: 'Oyo State',
+      fieldType: 'Local' as const,
+      continent: 'Africa',
+      country: 'Nigeria',
+      state: 'Oyo',
+      city: '',
+    })),
+
+    ...[
+      'Shao Field',
+      'Damara Field',
+      'Kubure Field',
+      'Gbonboru Field',
+      'Bonigoro Field',
+      'Kobiaro Field',
+      'Gbinirun Field',
+      'Gbogobiyan Field',
+      'Ibudo-Ife Field',
+      'Ibudo-Jesu Field',
+    ].map((name) => ({
+      id: this.createId(name),
+      name,
+      group: 'Kwara State',
+      fieldType: 'Local' as const,
+      continent: 'Africa',
+      country: 'Nigeria',
+      state: 'Kwara',
+      city: '',
+    })),
+
+    ...['Javie Field', 'Okun-Moba Field'].map((name) => ({
+      id: this.createId(name),
+      name,
+      group: 'Lagos State',
+      fieldType: 'Local' as const,
       continent: 'Africa',
       country: 'Nigeria',
       state: 'Lagos',
-      city: 'Ikeja',
-      about: {
-        title: 'Ikeja Mission Field',
-        content:
-          'This section will contain information about the mission work, its activities and the communities it serves.',
-        vision: 'To reach lives and communities with the message of Christ.',
-        objectives: [
-          'Share the Gospel with individuals and families.',
-          'Support spiritual growth within the community.',
-          'Reach more people through mission activities.',
-        ],
-      },
-      recentUpdates: [
-        {
-          id: 'ikeja-update-1',
-          image: '/images/home-img1.jpeg',
-          title: 'Community Outreach',
-          description:
-            'Mission activities focused on reaching people and sharing the message of Christ.',
-        },
-        {
-          id: 'ikeja-update-2',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Engagement',
-          description: 'Connecting with members of the community through meaningful engagement.',
-        },
-        {
-          id: 'ikeja-update-3',
-          image: '/images/home-img3.jpeg',
-          title: 'Spiritual Growth',
-          description:
-            'Encouraging spiritual development and strengthening faith within the community.',
-        },
-        {
-          id: 'ikeja-update-4',
-          image: '/images/home-img4.jpeg',
-          title: 'Community Development',
-          description:
-            'Supporting positive change and encouraging stronger community relationships.',
-        },
-        {
-          id: 'ikeja-update-5',
-          image: '/images/home-img1.jpeg',
-          title: 'Gospel Outreach',
-          description: 'Creating opportunities to share the Gospel and connect with more people.',
-        },
-        {
-          id: 'ikeja-update-6',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Activities',
-          description: 'Continuing the work of reaching lives and strengthening the mission.',
-        },
-      ],
-    },
+      city: '',
+    })),
+
+    ...['Ogbia Field', 'Oloibiri Field', 'Akepai Field'].map((name) => ({
+      id: this.createId(name),
+      name,
+      group: 'Bayelsa State',
+      fieldType: 'Local' as const,
+      continent: 'Africa',
+      country: 'Nigeria',
+      state: 'Bayelsa',
+      city: '',
+    })),
+
     {
-      id: 'port-harcourt',
-      name: 'Port Harcourt Mission Field',
-      location: 'Port Harcourt, Rivers, Nigeria',
-      category: 'Community Mission',
-      image: '/images/home-img1.jpeg',
-      description: 'Taking the Gospel into communities and making a lasting impact.',
+      id: 'garba-chede-field',
+      name: 'Garba Chede Field',
+      group: 'Taraba State',
       fieldType: 'Local',
       continent: 'Africa',
       country: 'Nigeria',
-      state: 'Rivers',
-      city: 'Port Harcourt',
-      about: {
-        title: 'Port Harcourt Mission Field',
-        content:
-          'This section will contain information about the mission work, its activities and the communities it serves.',
-        vision: 'To reach lives and communities with the message of Christ.',
-        objectives: [
-          'Share the Gospel with individuals and families.',
-          'Support spiritual growth within the community.',
-          'Reach more people through mission activities.',
-        ],
-      },
-      recentUpdates: [
-        {
-          id: 'ph-update-1',
-          image: '/images/home-img1.jpeg',
-          title: 'Community Engagement',
-          description: 'Building relationships and sharing the Gospel within the community.',
-        },
-        {
-          id: 'ph-update-2',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Activities',
-          description: 'Supporting activities that encourage faith and community development.',
-        },
-        {
-          id: 'ph-update-3',
-          image: '/images/home-img3.jpeg',
-          title: 'Outreach Programme',
-          description: 'Reaching more people through community-focused mission activities.',
-        },
-        {
-          id: 'ph-update-4',
-          image: '/images/home-img4.jpeg',
-          title: 'Community Fellowship',
-          description: 'Encouraging meaningful connections and spiritual growth.',
-        },
-        {
-          id: 'ph-update-5',
-          image: '/images/home-img1.jpeg',
-          title: 'Sharing the Gospel',
-          description: 'Creating opportunities to share the message of Christ with more people.',
-        },
-        {
-          id: 'ph-update-6',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Development',
-          description: 'Strengthening the mission through continued community engagement.',
-        },
-      ],
+      state: 'Taraba',
+      city: '',
     },
+
     {
-      id: 'accra',
-      name: 'Accra Mission Field',
-      location: 'Accra, Ghana',
-      category: 'International Mission',
-      image: '/images/home-img4.jpeg',
-      description: 'Extending the mission beyond borders to reach more communities.',
-      fieldType: 'International',
+      id: 'uyo-field',
+      name: 'Uyo Field',
+      group: 'Uyo State',
+      fieldType: 'Local',
       continent: 'Africa',
-      country: 'Ghana',
-      state: 'Greater Accra',
-      city: 'Accra',
-      about: {
-        title: 'Accra Mission Field',
-        content:
-          'This section will contain information about the mission work, its activities and the communities it serves.',
-        vision: 'To extend the reach of the Gospel across nations.',
-        objectives: [
-          'Reach communities with the Gospel.',
-          'Build relationships with local communities.',
-          'Encourage spiritual growth and discipleship.',
-        ],
-      },
-      recentUpdates: [
-        {
-          id: 'accra-update-1',
-          image: '/images/home-img1.jpeg',
-          title: 'Community Outreach',
-          description: 'Taking the message of Christ into communities through outreach activities.',
-        },
-        {
-          id: 'accra-update-2',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Fellowship',
-          description: 'Encouraging fellowship and spiritual growth among community members.',
-        },
-        {
-          id: 'accra-update-3',
-          image: '/images/home-img4.jpeg',
-          title: 'Gospel Outreach',
-          description: 'Creating opportunities to share the Gospel and connect with more people.',
-        },
-        {
-          id: 'accra-update-4',
-          image: '/images/home-img3.jpeg',
-          title: 'Community Engagement',
-          description:
-            'Building relationships and encouraging participation in mission activities.',
-        },
-        {
-          id: 'accra-update-5',
-          image: '/images/home-img1.jpeg',
-          title: 'Spiritual Development',
-          description: 'Encouraging faith, discipleship and spiritual growth.',
-        },
-        {
-          id: 'accra-update-6',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Expansion',
-          description: 'Continuing to extend the reach of the mission into more communities.',
-        },
-      ],
+      country: 'Nigeria',
+      state: 'Uyo',
+      city: 'Uyo',
     },
-    {
-      id: 'nairobi',
-      name: 'Nairobi Mission Field',
-      location: 'Nairobi, Kenya',
-      category: 'International Mission',
-      image: '/images/home-img2.jpeg',
-      description: 'Reaching people and communities through missionary outreach.',
-      fieldType: 'International',
-      continent: 'Africa',
-      country: 'Kenya',
-      state: 'Nairobi County',
-      city: 'Nairobi',
-      about: {
-        title: 'Nairobi Mission Field',
-        content:
-          'This section will contain information about the mission work, its activities and the communities it serves.',
-        vision: 'To extend the reach of the Gospel across nations.',
-        objectives: [
-          'Reach communities with the Gospel.',
-          'Build relationships with local communities.',
-          'Encourage spiritual growth and discipleship.',
-        ],
-      },
-      recentUpdates: [
-        {
-          id: 'nairobi-update-1',
-          image: '/images/home-img1.jpeg',
-          title: 'Mission Outreach',
-          description: 'Reaching communities with the Gospel through missionary activities.',
-        },
-        {
-          id: 'nairobi-update-2',
-          image: '/images/home-img2.jpeg',
-          title: 'Community Fellowship',
-          description: 'Strengthening relationships and encouraging spiritual growth.',
-        },
-        {
-          id: 'nairobi-update-3',
-          image: '/images/home-img3.jpeg',
-          title: 'Mission Development',
-          description: 'Supporting the growth of mission activities within the community.',
-        },
-        {
-          id: 'nairobi-update-4',
-          image: '/images/home-img4.jpeg',
-          title: 'Community Outreach',
-          description: 'Connecting with more people through community-focused activities.',
-        },
-        {
-          id: 'nairobi-update-5',
-          image: '/images/home-img1.jpeg',
-          title: 'Gospel Engagement',
-          description: 'Encouraging people to connect with the message of Christ.',
-        },
-        {
-          id: 'nairobi-update-6',
-          image: '/images/home-img2.jpeg',
-          title: 'Growing the Mission',
-          description: 'Supporting continued mission growth and spiritual development.',
-        },
-      ],
-    },
-    {
-      id: 'london',
-      name: 'London Mission Field',
-      location: 'London, United Kingdom',
-      category: 'International Mission',
-      image: '/images/home-img3.jpeg',
-      description: 'Sharing the Gospel and supporting mission work across communities.',
-      fieldType: 'International',
-      continent: 'Europe',
-      country: 'United Kingdom',
-      state: 'England',
-      city: 'London',
-      about: {
-        title: 'London Mission Field',
-        content:
-          'This section will contain information about the mission work, its activities and the communities it serves.',
-        vision: 'To extend the reach of the Gospel across nations.',
-        objectives: [
-          'Reach communities with the Gospel.',
-          'Build relationships with local communities.',
-          'Encourage spiritual growth and discipleship.',
-        ],
-      },
-      recentUpdates: [
-        {
-          id: 'london-update-1',
-          image: '/images/home-img1.jpeg',
-          title: 'Community Mission',
-          description: 'Connecting with people and sharing the message of hope.',
-        },
-        {
-          id: 'london-update-2',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Fellowship',
-          description: 'Encouraging fellowship and faith within the community.',
-        },
-        {
-          id: 'london-update-3',
-          image: '/images/home-img4.jpeg',
-          title: 'Outreach Activities',
-          description: 'Creating opportunities to reach more people through mission work.',
-        },
-        {
-          id: 'london-update-4',
-          image: '/images/home-img3.jpeg',
-          title: 'Gospel Outreach',
-          description: 'Sharing the Gospel and connecting with local communities.',
-        },
-        {
-          id: 'london-update-5',
-          image: '/images/home-img1.jpeg',
-          title: 'Community Engagement',
-          description: 'Building relationships and encouraging community participation.',
-        },
-        {
-          id: 'london-update-6',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Growth',
-          description: 'Supporting the continued growth of mission activities.',
-        },
-      ],
-    },
-    {
-      id: 'mumbai',
-      name: 'Mumbai Mission Field,',
-      location: 'Mumbai, India',
-      category: 'International Mission',
-      image: '/images/home-img4.jpeg',
-      description: 'Taking the message of Christ to communities across nations.',
-      fieldType: 'International',
-      continent: 'Asia',
-      country: 'India',
-      state: 'Maharashtra',
-      city: 'Mumbai',
-      about: {
-        title: 'Mumbai Mission Field',
-        content:
-          'This section will contain information about the mission work, its activities and the communities it serves.',
-        vision: 'To extend the reach of the Gospel across nations.',
-        objectives: [
-          'Reach communities with the Gospel.',
-          'Build relationships with local communities.',
-          'Encourage spiritual growth and discipleship.',
-        ],
-      },
-      recentUpdates: [
-        {
-          id: 'mumbai-update-1',
-          image: '/images/home-img1.jpeg',
-          title: 'Mission Outreach',
-          description: 'Sharing the Gospel and reaching people within the community.',
-        },
-        {
-          id: 'mumbai-update-2',
-          image: '/images/home-img2.jpeg',
-          title: 'Community Engagement',
-          description: 'Building connections and supporting community-focused activities.',
-        },
-        {
-          id: 'mumbai-update-3',
-          image: '/images/home-img4.jpeg',
-          title: 'Mission Activities',
-          description: 'Encouraging faith and strengthening mission engagement.',
-        },
-        {
-          id: 'mumbai-update-4',
-          image: '/images/home-img3.jpeg',
-          title: 'Community Fellowship',
-          description: 'Encouraging fellowship and meaningful connections.',
-        },
-        {
-          id: 'mumbai-update-5',
-          image: '/images/home-img1.jpeg',
-          title: 'Gospel Engagement',
-          description: 'Creating opportunities to share the Gospel with more people.',
-        },
-        {
-          id: 'mumbai-update-6',
-          image: '/images/home-img2.jpeg',
-          title: 'Mission Development',
-          description: 'Supporting continued mission growth and community engagement.',
-        },
-      ],
-    },
+
+    // MIV Global Missions
+    ...[
+      ['Tanzania', 'Africa'],
+      ['Republic of Benin', 'Africa'],
+      ['Togo', 'Africa'],
+      ['Ghana', 'Africa'],
+      ['Côte d’Ivoire', 'Africa'],
+      ['Senegal', 'Africa'],
+      ['Liberia', 'Africa'],
+      ['The Gambia', 'Africa'],
+      ['South Africa', 'Africa'],
+      ['Morocco', 'Africa'],
+      ['Cameroon', 'Africa'],
+      ['Brazil', 'South America'],
+    ].map(([country, continent]) => ({
+      id: this.createId(country),
+      name: `MIV ${country} Missions`,
+      group: 'MIV Global Missions',
+      fieldType: 'International' as const,
+      continent,
+      country,
+      state: '',
+      city: '',
+    })),
+
+    // MIV Continental Missions
+    ...[
+      ['North America', 'North America'],
+      ['United Kingdom and Europe', 'Europe'],
+      ['Middle East', 'Asia'],
+      ['Asia', 'Asia'],
+      ['Australia', 'Oceania'],
+    ].map(([name, continent]) => ({
+      id: this.createId(name),
+      name: `MIV ${name} Missions`,
+      group: 'MIV Continental Missions',
+      fieldType: 'International' as const,
+      continent,
+      country: name,
+      state: '',
+      city: '',
+    })),
   ];
+
+  private createId(value: string): string {
+    return value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+
+  private missionFields: MissionField[] = this.missionRecords.map((record, index) => ({
+    ...record,
+    location: record.group,
+    category: record.fieldType === 'Local' ? 'Nigeria Mission' : 'International Mission',
+    image: `/images/home-img${(index % 4) + 1}.jpeg`,
+    description: `Support the work of MIV Mission in ${record.name}.`,
+    about: {
+      title: record.name,
+      content: 'Details about this mission field will be provided by MIV Mission.',
+      vision: 'To support and advance the work of the mission.',
+      objectives: [],
+    },
+    recentUpdates: [],
+  }));
 
   getMissionFields(): MissionField[] {
     return this.missionFields;

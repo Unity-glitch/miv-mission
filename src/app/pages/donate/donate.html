@@ -16,8 +16,7 @@
     </h1>
 
     <p>
-      Choose a specific mission field, outreach or training programme you would like to support.
-      Every contribution helps strengthen the work and impact of the mission.
+      Choose a mission field close to your heart and help strengthen the work of sharing the Gospel.
     </p>
   </div>
 </section>
@@ -25,194 +24,442 @@
 <section class="donate-section">
   <div class="donate-container">
     <div class="donate-heading">
-      <span id="blue__text" class="section-label">MAKE YOUR CONTRIBUTION</span>
-      <h2>Choose What You Want to Support</h2>
-      <p>Select a category and a specific mission or programme before making your contribution.</p>
+      <span class="section-label">MAKE YOUR CONTRIBUTION</span>
+      <h2>Give With Purpose</h2>
+      <p>
+        Every gift helps support the mission. Choose a field, set your giving frequency and complete
+        your donation securely.
+      </p>
     </div>
 
-    <div class="donate-categories">
-      <button
-        type="button"
-        class="donate-category"
-        [class.active]="selectedCategory === 'mission-field'"
-        (click)="selectedCategory = 'mission-field'; onCategoryChange()"
-      >
-          <app-logo
-            [width]="'40px'"
-            [height]="'40px'"
-            [showWhiteText]="false"
-            [showBlueText]="false"
-          ></app-logo>
-        <span class="donate-category__title">Mission Fields</span>
-        <span class="donate-category__description"> Support a particular mission field. </span>
-      </button>
-
-      <button
-        type="button"
-        class="donate-category"
-        [class.active]="selectedCategory === 'outreach'"
-        (click)="selectedCategory = 'outreach'; onCategoryChange()"
-      >
-          <app-logo
-            [width]="'40px'"
-            [height]="'40px'"
-            [showWhiteText]="false"
-            [showBlueText]="false"
-          ></app-logo>
-        <span class="donate-category__title">Outreaches</span>
-        <span class="donate-category__description">
-          Support a particular outreach or project.
-        </span>
-      </button>
-
-      <button
-        type="button"
-        class="donate-category"
-        [class.active]="selectedCategory === 'training'"
-        (click)="selectedCategory = 'training'; onCategoryChange()"
-      >
-          <app-logo
-            [width]="'40px'"
-            [height]="'40px'"
-            [showWhiteText]="false"
-            [showBlueText]="false"
-          ></app-logo>
-        <span class="donate-category__title"> Training &amp; Mobilisation </span>
-        <span class="donate-category__description">
-          Support a particular course or training programme.
-        </span>
-      </button>
-    </div>
-
-    <div class="donate-form-card">
-      <div class="donate-form-card__heading">
-        <span class="section-label">DONATION DETAILS</span>
-        <h2>Complete Your Donation</h2>
-        <p>Choose the specific item you want to support and enter your donation details below.</p>
-      </div>
-
-      <form #donationForm="ngForm" (ngSubmit)="startPayment(donationForm)">
-        <div class="form-group">
-          <label for="donationItem"> Select Specific Mission / Programme </label>
-
-          <select
-            id="donationItem"
-            name="donationItem"
-            [(ngModel)]="selectedItemId"
-            (ngModelChange)="onItemChange()"
-            required
-            [disabled]="!selectedCategory || availableItems.length === 0"
-          >
-            <option value="" disabled>
-              @if (!selectedCategory) {
-                Select a category first
-              } @else {
-                Select a specific item
-              }
-            </option>
-
-            @for (item of availableItems; track item.id) {
-              <option [value]="item.id">{{ item.name }}</option>
+    <!-- Step progress -->
+    <div class="donation-progress">
+      @for (step of [1, 2, 3, 4]; track step) {
+        <button
+          type="button"
+          class="donation-progress__step"
+          [class.active]="currentStep === step"
+          [class.completed]="currentStep > step"
+          (click)="goToStep(step)"
+          [disabled]="step >= currentStep"
+        >
+          <span class="donation-progress__number">
+            @if (currentStep > step) {
+              ✓
+            } @else {
+              {{ step }}
             }
-          </select>
+          </span>
 
-          @if (selectedItem) {
-            <small class="field-description">
-              {{ selectedItem.description }}
-            </small>
-          } @else if (selectedCategory && availableItems.length === 0) {
-            <small class="field-description">
-              No items have been added to this category yet. They will appear here when their
-              information is available.
-            </small>
-          }
-        </div>
+          <span class="donation-progress__label">
+            @switch (step) {
+              @case (1) {
+                Mission
+              }
+              @case (2) {
+                Giving
+              }
+              @case (3) {
+                Details
+              }
+              @case (4) {
+                Review
+              }
+            }
+          </span>
+        </button>
+      }
+    </div>
 
-        <div class="form-group">
-          <label for="donorName">Full Name</label>
-          <input
-            type="text"
-            id="donorName"
-            name="donorName"
-            [(ngModel)]="donor.name"
-            placeholder="Enter your full name"
-            required
-          />
-        </div>
+    <div class="donation-card">
+      <form [formGroup]="donationForm">
+        <!-- STEP 1: SELECT MISSION -->
+        @if (currentStep === 1) {
+          <div class="donation-step">
+            <span class="step-eyebrow">STEP 01</span>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="donorEmail">Email Address</label>
-            <input
-              type="email"
-              id="donorEmail"
-              name="donorEmail"
-              [(ngModel)]="donor.email"
-              placeholder="Enter your email"
-              required
-              email
-            />
-          </div>
+            <h2>Choose Your Mission Field</h2>
 
-          <div class="form-group">
-            <label for="donorPhone">Phone Number</label>
-            <input
-              type="tel"
-              id="donorPhone"
-              name="donorPhone"
-              [(ngModel)]="donor.phone"
-              placeholder="Enter your phone number"
-            />
-          </div>
-        </div>
+            <p class="step-description">
+              Select the mission field you would like your gift to support.
+            </p>
 
-        <div class="form-group">
-          <label for="donationAmount">Donation Amount (₦)</label>
-          <div class="amount-input">
-            <span>₦</span>
-            <input
-              type="number"
-              id="donationAmount"
-              name="donationAmount"
-              [(ngModel)]="donor.amount"
-              placeholder="Enter amount"
-              min="100"
-              step="1"
-              required
-            />
-          </div>
-          <small class="field-description"> Minimum donation: ₦100 </small>
-        </div>
+            <div class="mission-select">
+              <label for="missionSearch"> Search and select a mission field </label>
 
-        @if (paymentMessage) {
-          <div
-            class="payment-feedback"
-            [class.payment-feedback--success]="paymentStatus === 'success'"
-            [class.payment-feedback--error]="paymentStatus === 'error'"
-            [class.payment-feedback--cancelled]="paymentStatus === 'cancelled'"
-            role="status"
-          >
-            {{ paymentMessage }}
+              <div class="mission-search">
+                <span class="mission-search__icon"></span>
+
+                <input
+                  id="missionSearch"
+                  type="search"
+                  [formControl]="missionSearch"
+                  placeholder="Search by mission name or location..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="mission-options">
+                @for (field of filteredMissionFields; track field.id) {
+                  <button
+                    type="button"
+                    class="mission-option"
+                    [class.active]="donationForm.controls.missionFieldId.value === field.id"
+                    (click)="selectMission(field.id)"
+                  >
+                    <span>
+                      <strong>{{ field.name }}</strong>
+                      <small>{{ field.location }}</small>
+                    </span>
+
+                    @if (donationForm.controls.missionFieldId.value === field.id) {
+                      <span class="mission-option__check">✓</span>
+                    }
+                  </button>
+                } @empty {
+                  <p class="mission-empty">No mission fields match your search.</p>
+                }
+              </div>
+
+              @if (
+                donationForm.controls.missionFieldId.touched &&
+                donationForm.controls.missionFieldId.invalid
+              ) {
+                <small class="validation-message"> Please select a mission field. </small>
+              }
+            </div>
+
+            @if (selectedMissionField) {
+              <div class="selected-mission">
+                <div class="selected-mission__image">
+                  <img [src]="selectedMissionField.image" [alt]="selectedMissionField.name" />
+                </div>
+
+                <div>
+                  <span>YOUR SELECTED MISSION</span>
+                  <h3>{{ selectedMissionField.name }}</h3>
+                  <p>{{ selectedMissionField.location }}</p>
+                </div>
+              </div>
+            }
           </div>
         }
 
-        <button
-          type="submit"
-          class="donate-submit"
-          [disabled]="isProcessing || !selectedCategory || !selectedItem"
-        >
-          @if (isProcessing) {
-            Processing...
-          } @else {
-            Proceed to Paystack
-          }
-        </button>
+        <!-- STEP 2: FREQUENCY AND AMOUNT -->
+        @if (currentStep === 2) {
+          <div class="donation-step">
+            <span class="step-eyebrow">STEP 02</span>
 
-        <p class="payment-note">
-          <i class="pi pi-lock"></i>
-          Payments are processed securely through Paystack.
-        </p>
+            <h2>Choose How You Want to Give</h2>
+
+            <p class="step-description">Your consistent support can make a lasting difference.</p>
+
+            <div class="frequency-options">
+              <button
+                type="button"
+                [class.active]="selectedFrequency === 'one-off'"
+                (click)="selectFrequency('one-off')"
+              >
+                <strong>One-off</strong>
+                <span>Give once</span>
+              </button>
+
+              <button
+                type="button"
+                [class.active]="selectedFrequency === 'weekly'"
+                (click)="selectFrequency('weekly')"
+              >
+                <strong>Weekly</strong>
+                <span>Every week</span>
+              </button>
+
+              <button
+                type="button"
+                [class.active]="selectedFrequency === 'monthly'"
+                (click)="selectFrequency('monthly')"
+              >
+                <strong>Monthly</strong>
+                <span>Every month</span>
+              </button>
+
+              <button
+                type="button"
+                [class.active]="selectedFrequency === 'annually'"
+                (click)="selectFrequency('annually')"
+              >
+                <strong>Annually</strong>
+                <span>Every year</span>
+              </button>
+            </div>
+
+            <!-- Currency selection -->
+            <div class="currency-section">
+              <label for="currency"> Choose your donation currency </label>
+
+              <select
+                id="currency"
+                [value]="selectedCurrency"
+                (change)="selectCurrency($any($event.target).value)"
+              >
+                @for (currency of currencyOptions; track currency.code) {
+                  <option [value]="currency.code">
+                    {{ currency.label }}
+                  </option>
+                }
+              </select>
+            </div>
+
+            <!-- Donation amount -->
+            <div class="amount-section">
+              <label>Choose an amount</label>
+
+              <div class="amount-options">
+                @for (amount of amounts; track amount) {
+                  <button
+                    type="button"
+                    [class.active]="selectedAmount === amount"
+                    (click)="selectAmount(amount)"
+                  >
+                    {{ formatCurrency(amount) }}
+                  </button>
+                }
+              </div>
+
+              <div class="custom-amount">
+                <label for="customAmount"> Or enter your own amount </label>
+
+                <div class="amount-input">
+                  <span>{{ currencySymbol }}</span>
+
+                  <input
+                    id="customAmount"
+                    type="number"
+                    [min]="minimumAmount"
+                    step="1"
+                    [value]="selectedAmount"
+                    (input)="selectAmount(+$any($event.target).value)"
+                    placeholder="Enter amount"
+                  />
+                </div>
+
+                <small> Minimum donation: {{ formatCurrency(minimumAmount) }} </small>
+              </div>
+            </div>
+
+            <!-- Giving summary -->
+            <div class="giving-summary">
+              <span>Your selected giving</span>
+
+              <strong>{{ formattedAmount }}</strong>
+
+              <p>
+                @switch (selectedFrequency) {
+                  @case ('one-off') {
+                    One-time donation
+                  }
+                  @case ('weekly') {
+                    Recurring weekly donation
+                  }
+                  @case ('monthly') {
+                    Recurring monthly donation
+                  }
+                  @case ('annually') {
+                    Recurring annual donation
+                  }
+                }
+              </p>
+            </div>
+          </div>
+        }
+
+        <!-- STEP 3: DONOR DETAILS -->
+        @if (currentStep === 3) {
+          <div class="donation-step">
+            <span class="step-eyebrow">STEP 03</span>
+
+            <h2>Your Details</h2>
+
+            <p class="step-description">
+              Enter your contact details for your donation record and receipt.
+            </p>
+
+            <div class="form-fields">
+              <div class="form-group">
+                <label for="donorName">Full Name</label>
+
+                <input
+                  id="donorName"
+                  type="text"
+                  formControlName="donorName"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                />
+
+                @if (
+                  donationForm.controls.donorName.touched && donationForm.controls.donorName.invalid
+                ) {
+                  <small class="validation-message"> Your full name is required. </small>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="donorEmail">Email Address</label>
+
+                <input
+                  id="donorEmail"
+                  type="email"
+                  formControlName="donorEmail"
+                  placeholder="Enter your email address"
+                  autocomplete="email"
+                />
+
+                @if (
+                  donationForm.controls.donorEmail.touched &&
+                  donationForm.controls.donorEmail.hasError('required')
+                ) {
+                  <small class="validation-message"> Email address is required. </small>
+                }
+
+                @if (
+                  donationForm.controls.donorEmail.touched &&
+                  donationForm.controls.donorEmail.hasError('email')
+                ) {
+                  <small class="validation-message"> Enter a valid email address. </small>
+                }
+              </div>
+
+              <div class="form-group">
+                <label for="donorPhone"> Phone Number (Optional) </label>
+
+                <input
+                  id="donorPhone"
+                  type="tel"
+                  formControlName="donorPhone"
+                  placeholder="Enter your phone number"
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- STEP 4: REVIEW -->
+        @if (currentStep === 4) {
+          <div class="donation-step">
+            <span class="step-eyebrow">STEP 04</span>
+
+            <h2>Review Your Donation</h2>
+
+            <p class="step-description">
+              Please confirm your donation details before continuing to payment.
+            </p>
+
+            <div class="review-card">
+              <div class="review-card__mission">
+                @if (selectedMissionField) {
+                  <img [src]="selectedMissionField.image" [alt]="selectedMissionField.name" />
+
+                  <div>
+                    <span>SUPPORTING</span>
+                    <h3>{{ selectedMissionField.name }}</h3>
+                    <p>{{ selectedMissionField.location }}</p>
+                  </div>
+                }
+              </div>
+
+              <div class="review-row">
+                <span>Donation frequency</span>
+
+                <strong>
+                  @switch (selectedFrequency) {
+                    @case ('one-off') {
+                      One-off
+                    }
+                    @case ('weekly') {
+                      Weekly
+                    }
+                    @case ('monthly') {
+                      Monthly
+                    }
+                    @case ('annually') {
+                      Annually
+                    }
+                  }
+                </strong>
+              </div>
+
+              <div class="review-row">
+                <span>Donation currency</span>
+                <strong>{{ selectedCurrency }}</strong>
+              </div>
+
+              <div class="review-row">
+                <span>Donation amount</span>
+                <strong>{{ formattedAmount }}</strong>
+              </div>
+
+              <div class="review-row">
+                <span>Donor</span>
+                <strong>
+                  {{ donationForm.controls.donorName.value }}
+                </strong>
+              </div>
+
+              <div class="review-row">
+                <span>Email</span>
+                <strong>
+                  {{ donationForm.controls.donorEmail.value }}
+                </strong>
+              </div>
+
+              <div class="review-total">
+                <span>Your contribution</span>
+                <strong>{{ formattedAmount }}</strong>
+              </div>
+            </div>
+
+            @if (paymentMessage) {
+              <div
+                class="payment-feedback"
+                [class.payment-feedback--error]="paymentStatus === 'error'"
+                role="status"
+              >
+                {{ paymentMessage }}
+              </div>
+            }
+
+            <div class="secure-payment-note">
+              <span>🔒</span>
+
+              <p>You will be redirected to Stripe's secure checkout to complete your donation.</p>
+            </div>
+          </div>
+        }
+
+        <!-- Navigation -->
+        <div class="donation-actions">
+          @if (currentStep > 1) {
+            <button type="button" class="donation-back" (click)="previousStep()">Back</button>
+          }
+
+          @if (currentStep < totalSteps) {
+            <button type="button" class="donation-next" (click)="nextStep()">Continue</button>
+          } @else {
+            <button
+              type="button"
+              class="donation-next"
+              [disabled]="isProcessing"
+              (click)="startStripeCheckout()"
+            >
+              {{ isProcessing ? 'Preparing Secure Checkout...' : 'Continue to Stripe' }}
+            </button>
+          }
+        </div>
       </form>
     </div>
+
+    <p class="donation-footer-note">
+      Thank you for standing with MIV Mission and supporting the work of the Gospel.
+    </p>
   </div>
 </section>

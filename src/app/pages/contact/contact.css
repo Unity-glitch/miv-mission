@@ -320,7 +320,7 @@
 
 .form-group textarea {
   min-height: 145px;
-  resize: vertical;
+  resize: none;
 }
 
 .form-group input:focus,
@@ -411,19 +411,19 @@
 
 .headquarters-card__icon {
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: #edf6ee;
-  color: #317e3d;
+  color: red;
   font-size: 24px;
 }
 
 .headquarters-card__location > div > span {
-  color: #317e3d;
+  color: var(--primary-color);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -637,7 +637,7 @@
   }
 
   .contact-hero__content h1 {
-    font-size: 36px;
+    font-size: 28px;
   }
 
   .contact-hero__content p {
@@ -666,7 +666,7 @@
   .contact-section__heading h2,
   .headquarters-section__heading h2,
   .social-section__heading h2 {
-    font-size: 29px;
+    font-size: 28px;
   }
 
   .contact-info,

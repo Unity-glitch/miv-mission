@@ -3,14 +3,20 @@
 
   <app-mission-field-about [field]="field"></app-mission-field-about>
 
-  <app-mission-field-prayer-request
+  <section class="mission-donate">
+    <button type="button" routerLink="/donate" [queryParams]="{ missionField: field.id }">
+      Support This Mission
+    </button>
+  </section>
+
+  <!-- <app-mission-field-prayer-request
     [submissionStatus]="prayerRequestStatus"
     [isSubmitting]="isSubmittingPrayer"
     (prayerRequestSubmitted)="onPrayerRequestSubmitted($event)"
     [field]="field"
-  ></app-mission-field-prayer-request>
+  ></app-mission-field-prayer-request> -->
 
-  <app-mission-field-material-support [field]="field"></app-mission-field-material-support>
+  <!-- <app-mission-field-material-support [field]="field"></app-mission-field-material-support> -->
 
   <app-mission-field-updates [field]="field"></app-mission-field-updates>
   <!-- <app-mission-field-cta [field]="field"></app-mission-field-cta> -->
