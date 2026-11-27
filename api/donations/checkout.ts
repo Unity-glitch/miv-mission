@@ -70,7 +70,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         {
           price_data: {
             currency: currency.toLowerCase(),
-            unit_amount: Math.round(Number(amount) * 100),
+            unit_amount:
+              currency === 'NGN' ? Math.round(Number(amount)) : Math.round(Number(amount) * 100),
             product_data: {
               name: `MIV Mission Donation - ${missionFieldName}`,
               description: `Donation to Men Of Issachar Vision Mission`,
