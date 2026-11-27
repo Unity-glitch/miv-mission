@@ -71,7 +71,6 @@
 }
 
 .footer-socials a:hover {
-  border-color: var(--secondary-color);
   background: var(--secondary-color);
   transform: translateY(-4px);
 }
@@ -92,7 +91,7 @@
   left: 0;
   width: 32px;
   height: 2px;
-  background: var(--secondary-color);
+  background: var(--hover-color-dark);
   content: '';
 }
 
@@ -116,7 +115,7 @@
 
 .footer-links a:hover {
   padding-left: 5px;
-  color: var(--secondary-color);
+  color: var(--hover-color-dark);
 }
 
 .footer-contact p {
@@ -135,12 +134,8 @@
   transition: color 0.3s ease;
 }
 
-.footer-contact p a:hover {
-  color: var(--secondary-color);
-}
-
 .contact-icon {
-  color: var(--secondary-color);
+  color: #fff;
   font-size: 17px;
 }
 

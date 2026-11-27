@@ -142,6 +142,9 @@
   .training-about__highlight {
     text-align: left;
   }
+  .training-about__content h2{
+    font-size: 28px;
+  }
 }
 
 @media (max-width: 480px) {

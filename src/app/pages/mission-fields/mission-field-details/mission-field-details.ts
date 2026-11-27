@@ -6,7 +6,6 @@ import { MissionFieldAbout } from './components/mission-field-about/mission-fiel
 import { MissionFieldPrayerRequest, PrayerRequest } from './components/mission-field-prayer-request/mission-field-prayer-request';
 import { MissionFieldMaterialSupport } from './components/mission-field-material-support/mission-field-material-support';
 import { MissionFieldUpdates } from './components/mission-field-updates/mission-field-updates';
-import { MissionFieldCta } from './components/mission-field-cta/mission-field-cta';
 
 @Component({
   selector: 'app-mission-field-details',
@@ -17,7 +16,6 @@ import { MissionFieldCta } from './components/mission-field-cta/mission-field-ct
     MissionFieldPrayerRequest,
     MissionFieldMaterialSupport,
     MissionFieldUpdates,
-    MissionFieldCta,
   ],
   templateUrl: './mission-field-details.html',
   styleUrl: './mission-field-details.css',
