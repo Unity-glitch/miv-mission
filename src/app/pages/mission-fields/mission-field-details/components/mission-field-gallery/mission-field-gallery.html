@@ -1,0 +1,32 @@
+@if (field.images?.length) {
+  <section class="mission-gallery">
+    <div class="mission-gallery__container">
+      <div class="mission-gallery__heading">
+        <span class="section-label">FIELD GALLERY</span>
+        <h2>Life in {{ field.name }}</h2>
+        <p>Take a closer look at the people, places and activities in this mission field.</p>
+      </div>
+
+      <div class="mission-gallery__main">
+        <img [src]="selectedImage" [alt]="field.name + ' mission photograph'" />
+      </div>
+
+      <div class="mission-gallery__thumbnails">
+        @for (image of field.images; track image) {
+          <button
+            type="button"
+            class="mission-gallery__thumbnail"
+            [class.active]="selectedImage === image"
+            [attr.aria-label]="'View photograph ' + ($index + 1)"
+            [attr.aria-pressed]="selectedImage === image"
+            (click)="selectImage(image)"
+          >
+            <img [src]="image" [alt]="field.name + ' photograph ' + ($index + 1)" />
+          </button>
+        }
+      </div>
+
+      <p class="mission-gallery__count">{{ field.images.length }} photographs</p>
+    </div>
+  </section>
+}

@@ -1,0 +1,248 @@
+.program-details-section {
+  padding: 110px 5%;
+  background: var(--light-grey);
+  min-height: 70vh;
+}
+
+.program-details-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.program-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 65px;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: 18px;
+  color: var(--white);
+  background: linear-gradient(120deg, #164b2a, #317e3d);
+}
+
+.program-hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+.program-category {
+  display: inline-block;
+  padding: 8px 14px;
+  margin-bottom: 20px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.program-hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.15;
+}
+
+.program-hero-content p {
+  max-width: 570px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.program-visual {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.program-visual svg {
+  width: 85px;
+  height: 85px;
+}
+
+.program-information {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 60px;
+  padding: 75px 0;
+}
+
+.section-label {
+  display: block;
+  margin-bottom: 15px;
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.program-description h2,
+.program-support h2 {
+  margin: 0 0 20px;
+  color: var(--text-color);
+  font-size: 30px;
+}
+
+.program-description p,
+.program-support p {
+  color: var(--text-color);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.program-info-card {
+  padding: 30px;
+  height: fit-content;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid rgba(49, 126, 61, 0.08);
+}
+
+.program-info-card h3 {
+  margin: 0 0 25px;
+  color: var(--text-color);
+  font-size: 19px;
+}
+
+.info-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: #777;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.info-item p {
+  margin: 7px 0 0;
+  color: var(--text-color);
+  font-size: 14px;
+}
+
+.program-support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 40px;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.program-support h2 {
+  margin-bottom: 10px;
+}
+
+.program-support p {
+  max-width: 650px;
+  margin: 0;
+}
+
+.support-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-shrink: 0;
+  padding: 15px 24px;
+  border-radius: 6px;
+  background: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.support-button:hover {
+  background: var(--hover-color-dark);
+}
+
+.program-not-found {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 5%;
+  text-align: center;
+}
+
+.program-not-found a {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .program-details-section {
+    padding: 75px 5%;
+  }
+
+  .program-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px 25px;
+    min-height: 0 !important;
+  }
+  .program-hero h1{
+    font-size: 24px;
+  }
+  .program-description h2{
+    font-size: 24px;
+  }
+  .program-support h2{
+    font-size: 24px;
+  }
+
+  .program-visual {
+    display: none;
+  }
+
+  .program-information {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 50px 0;
+  }
+
+  .program-support {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 25px;
+  }
+
+  .support-button {
+    width: 100%;
+  }
+}

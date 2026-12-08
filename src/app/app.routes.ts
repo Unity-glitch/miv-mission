@@ -31,6 +31,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'programs/:slug',
+        loadComponent: () =>
+          import('./pages/programs/program-details/program-details').then((m) => m.ProgramDetails),
+      },
+      {
         path: 'contact',
         loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
       },

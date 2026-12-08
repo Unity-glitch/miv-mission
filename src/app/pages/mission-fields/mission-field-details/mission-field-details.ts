@@ -1,16 +1,22 @@
+
 import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit } from '@angular/core';
 import { MissionFieldHero } from './components/mission-field-hero/mission-field-hero';
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { MissionFieldDataService } from '../mission-field-data';
 import { MissionFieldAbout } from './components/mission-field-about/mission-field-about';
-import { MissionFieldPrayerRequest, PrayerRequest } from './components/mission-field-prayer-request/mission-field-prayer-request';
+import {
+  MissionFieldPrayerRequest,
+  PrayerRequest,
+} from './components/mission-field-prayer-request/mission-field-prayer-request';
 import { MissionFieldMaterialSupport } from './components/mission-field-material-support/mission-field-material-support';
 import { MissionFieldUpdates } from './components/mission-field-updates/mission-field-updates';
+import { MissionFieldGallery } from './components/mission-field-gallery/mission-field-gallery';
 
 @Component({
   selector: 'app-mission-field-details',
   imports: [
     MissionFieldHero,
+    MissionFieldGallery,
     MissionFieldAbout,
     RouterLink,
     MissionFieldPrayerRequest,

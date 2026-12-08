@@ -1,0 +1,121 @@
+@if (program; as selectedProgram) {
+  <section class="program-details-section">
+    <div class="program-details-container">
+      <a routerLink="/" class="back-link">
+        <span aria-hidden="true">←</span>
+        Back to Home
+      </a>
+
+      <div class="program-hero">
+        <div class="program-hero-content">
+          <span class="program-category">
+            {{ selectedProgram.category }}
+          </span>
+
+          <h1>{{ selectedProgram.title }}</h1>
+
+          <p>{{ selectedProgram.description }}</p>
+        </div>
+
+        <div class="program-visual">
+          @if (selectedProgram.icon === 'globe') {
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" />
+            </svg>
+          } @else if (selectedProgram.icon === 'prayer') {
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 21v-7" />
+              <path d="M12 14c-2-4-7-5-7-1 0 3 4 5 7 8" />
+              <path d="M12 14c2-4 7-5 7-1 0 3-4 5-7 8" />
+              <path d="M12 3v5M9 5l3-2 3 2" />
+            </svg>
+          } @else {
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3 3 8l9 5 9-5-9-5Z" />
+              <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+            </svg>
+          }
+        </div>
+      </div>
+
+      <div class="program-information">
+        <div class="program-description">
+          <span class="section-label">ABOUT THIS PROGRAM</span>
+          <h2>Discover What We're Doing</h2>
+
+          <p>{{ selectedProgram.fullDescription }}</p>
+        </div>
+
+        <aside class="program-info-card">
+          <h3>Program Information</h3>
+
+          <div class="info-item">
+            <span class="info-label">Date</span>
+            <p>{{ selectedProgram.date }}</p>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Location</span>
+            <p>{{ selectedProgram.location }}</p>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Category</span>
+            <p>{{ selectedProgram.category }}</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="program-support">
+        <div>
+          <span class="section-label">SUPPORT THE MISSION</span>
+          <h2>Be Part of the Impact</h2>
+          <p>
+            Your support can help us make a difference through this program and advance the work of
+            MIV Mission.
+          </p>
+        </div>
+
+        <a
+          routerLink="/donate"
+          [queryParams]="{
+            program: selectedProgram.slug,
+            programName: selectedProgram.title,
+          }"
+          class="support-button"
+        >
+          Donate to This Program
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="program-not-found">
+    <h2>Program Not Found</h2>
+    <p>The program you are looking for could not be found.</p>
+    <a routerLink="/">Return to Home</a>
+  </section>
+}

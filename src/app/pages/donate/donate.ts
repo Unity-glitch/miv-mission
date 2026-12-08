@@ -2,6 +2,10 @@ import { Component, OnInit, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MissionFieldDataService } from '../mission-fields/mission-field-data';
+import {
+  UpcomingProgram,
+  UpcomingProgramsDataService,
+} from '../home/components/upcoming-events/upcoming-programs-data';
 import { StripeService } from './stripe';
 
 type DonationFrequency = 'one-off' | 'weekly' | 'monthly' | 'annually';
@@ -10,12 +14,13 @@ type DonationCurrency = 'NGN' | 'USD' | 'GBP' | 'EUR';
 @Component({
   selector: 'app-donate',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink,],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './donate.html',
   styleUrl: './donate.css',
 })
 export class Donate implements OnInit {
   private missionFieldService = inject(MissionFieldDataService);
+  private programsService = inject(UpcomingProgramsDataService);
   private stripeService = inject(StripeService);
   private route = inject(ActivatedRoute);
 
@@ -30,8 +35,10 @@ export class Donate implements OnInit {
   paymentMessage = '';
   paymentStatus: 'success' | 'error' | 'cancelled' | '' = '';
 
-  missionFields = this.missionFieldService.getMissionFields();
+  isProgramDonation = false;
+  selectedProgram: UpcomingProgram | undefined;
 
+  missionFields = this.missionFieldService.getMissionFields();
   missionSearch = new FormControl('');
 
   currencyOptions: { code: DonationCurrency; label: string }[] = [
@@ -60,7 +67,24 @@ export class Donate implements OnInit {
 
   ngOnInit(): void {
     this.route.queryParamMap.subscribe((params) => {
+      const programSlug = params.get('program');
       const missionFieldId = params.get('missionField');
+
+      if (programSlug) {
+        this.isProgramDonation = true;
+        this.selectedProgram = this.programsService.getProgramBySlug(programSlug);
+
+        this.donationForm.controls.missionFieldId.clearValidators();
+        this.donationForm.controls.missionFieldId.updateValueAndValidity();
+
+        return;
+      }
+
+      this.isProgramDonation = false;
+      this.selectedProgram = undefined;
+
+      this.donationForm.controls.missionFieldId.setValidators(Validators.required);
+      this.donationForm.controls.missionFieldId.updateValueAndValidity();
 
       if (missionFieldId && this.missionFields.some((field) => field.id === missionFieldId)) {
         this.donationForm.controls.missionFieldId.setValue(missionFieldId);
@@ -143,11 +167,19 @@ export class Donate implements OnInit {
     this.paymentStatus = '';
 
     if (this.currentStep === 1) {
-      const control = this.donationForm.controls.missionFieldId;
-      control.markAsTouched();
+      if (this.isProgramDonation) {
+        if (!this.selectedProgram) {
+          this.paymentStatus = 'error';
+          this.paymentMessage = 'The selected program could not be found.';
+          return;
+        }
+      } else {
+        const control = this.donationForm.controls.missionFieldId;
+        control.markAsTouched();
 
-      if (control.invalid) {
-        return;
+        if (control.invalid) {
+          return;
+        }
       }
     }
 
@@ -192,9 +224,12 @@ export class Donate implements OnInit {
     this.paymentMessage = '';
     this.paymentStatus = '';
 
+    const missionField = this.selectedMissionField;
+
     if (
       this.donationForm.invalid ||
-      !this.selectedMissionField ||
+      (!this.isProgramDonation && !missionField) ||
+      (this.isProgramDonation && !this.selectedProgram) ||
       !this.selectedAmount ||
       this.selectedAmount < this.minimumAmount
     ) {
@@ -208,35 +243,48 @@ export class Donate implements OnInit {
 
     const donor = this.donationForm.getRawValue();
 
-    this.stripeService
-      .createCheckout({
-        missionFieldId: this.selectedMissionField.id,
-        missionFieldName: this.selectedMissionField.name,
-        amount: this.selectedAmount,
-        currency: this.selectedCurrency,
-        frequency: this.selectedFrequency,
-        donorName: donor.donorName || '',
-        donorEmail: donor.donorEmail || '',
-        donorPhone: donor.donorPhone || '',
-      })
-      .subscribe({
-        next: (response: any) => {
-          this.isProcessing = false;
+    const donation = this.isProgramDonation
+      ? {
+          donationType: 'program' as const,
+          programId: this.selectedProgram!.slug,
+          programName: this.selectedProgram!.title,
+          amount: this.selectedAmount,
+          currency: this.selectedCurrency,
+          frequency: this.selectedFrequency,
+          donorName: donor.donorName || '',
+          donorEmail: donor.donorEmail || '',
+          donorPhone: donor.donorPhone || '',
+        }
+      : {
+          donationType: 'mission-field' as const,
+          missionFieldId: missionField!.id,
+          missionFieldName: missionField!.name,
+          amount: this.selectedAmount,
+          currency: this.selectedCurrency,
+          frequency: this.selectedFrequency,
+          donorName: donor.donorName || '',
+          donorEmail: donor.donorEmail || '',
+          donorPhone: donor.donorPhone || '',
+        };
 
-          if (response.checkoutUrl) {
-            window.location.href = response.checkoutUrl;
-            return;
-          }
+    this.stripeService.createCheckout(donation).subscribe({
+      next: (response) => {
+        this.isProcessing = false;
 
-          this.paymentStatus = 'error';
-          this.paymentMessage = 'Checkout URL was not returned by the server.';
-        },
-        error: (error: any) => {
-          this.isProcessing = false;
-          this.paymentStatus = 'error';
-          this.paymentMessage =
-            error?.error?.message || 'Unable to start checkout. Please try again.';
-        },
-      });
+        if (response.checkoutUrl) {
+          window.location.href = response.checkoutUrl;
+          return;
+        }
+
+        this.paymentStatus = 'error';
+        this.paymentMessage = 'Checkout URL was not returned by the server.';
+      },
+      error: (error) => {
+        this.isProcessing = false;
+        this.paymentStatus = 'error';
+        this.paymentMessage =
+          error?.error?.message || 'Unable to start checkout. Please try again.';
+      },
+    });
   }
 }
