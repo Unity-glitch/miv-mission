@@ -12,10 +12,12 @@ export class HeroSection implements OnInit, OnDestroy {
 
 
   images = [
-    '/images/home-img1.jpeg',
-    '/images/home-img2.jpeg',
-    '/images/home-img3.jpeg',
-    '/images/home-img4.jpeg',
+    '/kuburu/kuburu1.jpeg',
+    '/kuburu/kuburu2.jpeg',
+    '/kuburu/kuburu3.jpeg',
+    '/Gbinirun/gbinirun1.jpeg',
+    '/Gbinirun/gbinirun2.jpeg',
+    '/Gbinirun/gbinirun3.jpeg',
   ];
 
   activeImageIndex = 0;

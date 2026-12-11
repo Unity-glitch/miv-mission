@@ -21,8 +21,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const stripe = new Stripe(secretKey);
 
     const {
+      donationType = 'mission-field',
       missionFieldId,
       missionFieldName,
+      programId,
+      programName,
       amount,
       currency,
       frequency,
@@ -31,9 +34,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       donorPhone,
     } = req.body;
 
+    const isProgramDonation = donationType === 'program';
+    const isMissionDonation = donationType === 'mission-field';
+
+    const validDonationTarget = isProgramDonation
+      ? Boolean(programId && programName)
+      : isMissionDonation && Boolean(missionFieldId && missionFieldName);
+
     if (
-      !missionFieldId ||
-      !missionFieldName ||
+      !validDonationTarget ||
       !donorName ||
       !donorEmail ||
       !donorPhone ||
@@ -63,6 +72,23 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const isRecurring = frequency !== 'one-off';
 
+    const donationName = isProgramDonation ? programName : missionFieldName;
+
+    const metadata: Record<string, string> = {
+      donationType: String(donationType),
+      donorName: String(donorName),
+      donorPhone: String(donorPhone || ''),
+      frequency: String(frequency),
+    };
+
+    if (isProgramDonation) {
+      metadata.programId = String(programId);
+      metadata.programName = String(programName);
+    } else {
+      metadata.missionFieldId = String(missionFieldId);
+      metadata.missionFieldName = String(missionFieldName);
+    }
+
     const session = await stripe.checkout.sessions.create({
       mode: isRecurring ? 'subscription' : 'payment',
 
@@ -73,8 +99,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             unit_amount:
               currency === 'NGN' ? Math.round(Number(amount)) : Math.round(Number(amount) * 100),
             product_data: {
-              name: `MIV Mission Donation - ${missionFieldName}`,
-              description: `Donation to Men Of Issachar Vision Mission`,
+              name: isProgramDonation
+                ? `MIV Program Donation - ${donationName}`
+                : `MIV Mission Donation - ${donationName}`,
+              description: isProgramDonation
+                ? `Program donation to Men Of Issachar Vision Mission`
+                : `Mission field donation to Men Of Issachar Vision Mission`,
             },
             ...(isRecurring
               ? {
@@ -90,13 +120,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
       customer_email: donorEmail,
 
-      metadata: {
-        missionFieldId: String(missionFieldId),
-        missionFieldName: String(missionFieldName),
-        donorName: String(donorName),
-        donorPhone: String(donorPhone),
-        frequency: String(frequency),
-      },
+      metadata,
 
       success_url: `${appUrl}/donate?payment=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/donate?payment=cancelled`,

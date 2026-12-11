@@ -16,7 +16,12 @@
     </h1>
 
     <p>
-      Choose a mission field close to your heart and help strengthen the work of sharing the Gospel.
+      @if (isProgramDonation) {
+        Support {{ selectedProgram?.title }} and help us make a lasting impact.
+      } @else {
+        Choose a mission field close to your heart and help strengthen the work of sharing the
+        Gospel.
+      }
     </p>
   </div>
 </section>
@@ -27,8 +32,12 @@
       <span class="section-label">MAKE YOUR CONTRIBUTION</span>
       <h2>Give With Purpose</h2>
       <p>
-        Every gift helps support the mission. Choose a field, set your giving frequency and complete
-        your donation securely.
+        @if (isProgramDonation) {
+          Support this program, choose your giving frequency and complete your donation securely.
+        } @else {
+          Every gift helps support the mission. Choose a field, set your giving frequency and
+          complete your donation securely.
+        }
       </p>
     </div>
 
@@ -54,7 +63,7 @@
           <span class="donation-progress__label">
             @switch (step) {
               @case (1) {
-                Mission
+                {{ isProgramDonation ? 'Program' : 'Mission' }}
               }
               @case (2) {
                 Giving
@@ -74,73 +83,102 @@
     <div class="donation-card">
       <form [formGroup]="donationForm">
         <!-- STEP 1: SELECT MISSION -->
+        <!-- STEP 1: SELECT MISSION OR PROGRAM -->
         @if (currentStep === 1) {
           <div class="donation-step">
             <span class="step-eyebrow">STEP 01</span>
 
-            <h2>Choose Your Mission Field</h2>
+            @if (isProgramDonation) {
+              <h2>Confirm Your Selected Program</h2>
 
-            <p class="step-description">
-              Select the mission field you would like your gift to support.
-            </p>
+              <p class="step-description">
+                Your donation will go directly towards supporting this program.
+              </p>
 
-            <div class="mission-select">
-              <label for="missionSearch"> Search and select a mission field </label>
+              @if (selectedProgram) {
+                <div class="selected-mission">
+                  <div class="selected-mission__image">
+                    <div class="program-placeholder">
+                      {{ selectedProgram.category }}
+                    </div>
+                  </div>
 
-              <div class="mission-search">
-                <span class="mission-search__icon"></span>
+                  <div>
+                    <span>YOUR SELECTED PROGRAM</span>
+                    <h3>{{ selectedProgram.title }}</h3>
+                    <p>{{ selectedProgram.description }}</p>
+                  </div>
+                </div>
+              } @else {
+                <p class="validation-message">
+                  The selected program could not be found. Please return to the programs page.
+                </p>
+              }
+            } @else {
+              <h2>Choose Your Mission Field</h2>
 
-                <input
-                  id="missionSearch"
-                  type="search"
-                  [formControl]="missionSearch"
-                  placeholder="Search by mission name or location..."
-                  autocomplete="off"
-                />
-              </div>
+              <p class="step-description">
+                Select the mission field you would like your gift to support.
+              </p>
 
-              <div class="mission-options">
-                @for (field of filteredMissionFields; track field.id) {
-                  <button
-                    type="button"
-                    class="mission-option"
-                    [class.active]="donationForm.controls.missionFieldId.value === field.id"
-                    (click)="selectMission(field.id)"
-                  >
-                    <span>
-                      <strong>{{ field.name }}</strong>
-                      <small>{{ field.location }}</small>
-                    </span>
+              <div class="mission-select">
+                <label for="missionSearch">Search and select a mission field</label>
 
-                    @if (donationForm.controls.missionFieldId.value === field.id) {
-                      <span class="mission-option__check">✓</span>
-                    }
-                  </button>
-                } @empty {
-                  <p class="mission-empty">No mission fields match your search.</p>
+                <div class="mission-search">
+                  <span class="mission-search__icon"></span>
+
+                  <input
+                    id="missionSearch"
+                    type="search"
+                    [formControl]="missionSearch"
+                    placeholder="Search by mission name or location..."
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="mission-options">
+                  @for (field of filteredMissionFields; track field.id) {
+                    <button
+                      type="button"
+                      class="mission-option"
+                      [class.active]="donationForm.controls.missionFieldId.value === field.id"
+                      (click)="selectMission(field.id)"
+                    >
+                      <span>
+                        <strong>{{ field.name }}</strong>
+                        <small>{{ field.location }}</small>
+                      </span>
+
+                      @if (donationForm.controls.missionFieldId.value === field.id) {
+                        <span class="mission-option__check">✓</span>
+                      }
+                    </button>
+                  } @empty {
+                    <p class="mission-empty">No mission fields match your search.</p>
+                  }
+                </div>
+
+                @if (
+                  donationForm.controls.missionFieldId.touched &&
+                  donationForm.controls.missionFieldId.invalid
+                ) {
+                  <small class="validation-message">Please select a mission field.</small>
                 }
               </div>
 
-              @if (
-                donationForm.controls.missionFieldId.touched &&
-                donationForm.controls.missionFieldId.invalid
-              ) {
-                <small class="validation-message"> Please select a mission field. </small>
+              @if (selectedMissionField) {
+                <div class="selected-mission">
+                  <div class="selected-mission__image">
+                    <img [src]="selectedMissionField.image" [alt]="selectedMissionField.name" />
+                  </div>
+
+                  <div>
+                    <span>YOUR SELECTED MISSION</span>
+                    <h3>{{ selectedMissionField.name }}</h3>
+                    <p>{{ selectedMissionField.location }}</p>
+                  </div>
+                </div>
               }
-            </div>
-
-            @if (selectedMissionField) {
-              <div class="selected-mission">
-                <div class="selected-mission__image">
-                  <img [src]="selectedMissionField.image" [alt]="selectedMissionField.name" />
-                </div>
-
-                <div>
-                  <span>YOUR SELECTED MISSION</span>
-                  <h3>{{ selectedMissionField.name }}</h3>
-                  <p>{{ selectedMissionField.location }}</p>
-                </div>
-              </div>
             }
           </div>
         }
@@ -356,11 +394,17 @@
 
             <div class="review-card">
               <div class="review-card__mission">
-                @if (selectedMissionField) {
+                @if (isProgramDonation && selectedProgram) {
+                  <div>
+                    <span>SUPPORTING PROGRAM</span>
+                    <h3>{{ selectedProgram.title }}</h3>
+                    <p>{{ selectedProgram.category }}</p>
+                  </div>
+                } @else if (selectedMissionField) {
                   <img [src]="selectedMissionField.image" [alt]="selectedMissionField.name" />
 
                   <div>
-                    <span>SUPPORTING</span>
+                    <span>SUPPORTING MISSION</span>
                     <h3>{{ selectedMissionField.name }}</h3>
                     <p>{{ selectedMissionField.location }}</p>
                   </div>

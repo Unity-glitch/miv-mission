@@ -4,9 +4,7 @@ import { Observable } from 'rxjs';
 
 export type DonationFrequency = 'one-off' | 'weekly' | 'monthly' | 'annually';
 
-export interface StripeDonationRequest {
-  missionFieldId: string;
-  missionFieldName: string;
+interface DonationDetails {
   amount: number;
   currency: 'NGN' | 'USD' | 'GBP' | 'EUR';
   frequency: DonationFrequency;
@@ -14,6 +12,20 @@ export interface StripeDonationRequest {
   donorEmail: string;
   donorPhone: string;
 }
+
+export type StripeDonationRequest = DonationDetails &
+  (
+    | {
+        donationType: 'mission-field';
+        missionFieldId: string;
+        missionFieldName: string;
+      }
+    | {
+        donationType: 'program';
+        programId: string;
+        programName: string;
+      }
+  );
 
 export interface StripeCheckoutResponse {
   checkoutUrl: string;

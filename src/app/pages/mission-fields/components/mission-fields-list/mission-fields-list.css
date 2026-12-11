@@ -101,7 +101,6 @@
   gap: 7px;
   margin-bottom: 13px;
   color: #777;
-  font-family: 'Montserrat', sans-serif;
   font-size: 11px;
 }
 
@@ -110,17 +109,15 @@
 }
 
 .mission-card__content h3 {
-  margin: 0 0 12px;
+  margin: 0 0 6px;
   color: #343639;
-  font-family: 'Montserrat', sans-serif;
   font-size: 19px;
   font-weight: 700;
 }
 
 .mission-card__content > p {
-  margin: 0 0 20px;
+  margin: 0 0 6px;
   color: #666;
-  font-family: 'Montserrat', sans-serif;
   font-size: 12px;
 }
 .mission-card__content a{
@@ -195,7 +192,7 @@
 }
 
 .clear-filters:hover {
-  background: #317e3d;
+  background: var(--primary-color);
   color: #fff;
 }
 
